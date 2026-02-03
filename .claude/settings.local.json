@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx eslint:*)",
+      "Bash(find:*)",
+      "Bash(timeout:*)",
+      "Bash(ping:*)",
+      "Bash(DG_TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNlN2ZhZmQ1LWZhMDQtMTFmMC04OGQ3LTAwNTA1NjRmNmFhOSIsImVtYWlsIjoiZGdAYW5zdGF0LmNpIiwibm9tIjoiRE9VTUJJQSIsInByZW5vbSI6IlRoaWVrb3JvIiwicm9sZSI6ImRnIiwiZGlyZWN0aW9uX2lkIjoiYzdkYjEyOGItZDQ4Yi00Y2I0LTg5NTAtNTc5NzM2OWIyMDg2Iiwic2l0ZV9pZCI6MTAsImlhdCI6MTc2OTQ1ODgwOSwiZXhwIjoxNzY5NDYyNDA5fQ.xQvxrTq-D5Zcy3ngeUkcSd79MkKkxyZHRAAgTVN4AgE\")",
+      "Bash(RH_TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNlODAwNzE4LWZhMDQtMTFmMC04OGQ3LTAwNTA1NjRmNmFhOSIsImVtYWlsIjoicmhAYW5zdGF0LmNpIiwibm9tIjoiVFJBT1JFIiwicHJlbm9tIjoiQW1pbmF0YSIsInJvbGUiOiJyaCIsImRpcmVjdGlvbl9pZCI6ImQ2ZGJiMGFkLTRmZGItNDVhYi04YTU4LTg5ZDY3ODRkZjY0MyIsInNpdGVfaWQiOjEwLCJpYXQiOjE3Njk0NTg4MTEsImV4cCI6MTc2OTQ2MjQxMX0.VonwWM4Iu4QsQjbVaGDAWHPC985u7k9d7Q08vEUFqj0\")",
+      "Bash(dir:*)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNlN2ZhZmQ1LWZhMDQtMTFmMC04OGQ3LTAwNTA1NjRmNmFhOSIsImVtYWlsIjoiZGdAYW5zdGF0LmNpIiwibm9tIjoiRE9VTUJJQSIsInByZW5vbSI6IlRoaWVrb3JvIiwicm9sZSI6ImRnIiwiZGlyZWN0aW9uX2lkIjoiYzdkYjEyOGItZDQ4Yi00Y2I0LTg5NTAtNTc5NzM2OWIyMDg2Iiwic2l0ZV9pZCI6MTAsImlhdCI6MTc2OTc5MzM5OSwiZXhwIjoxNzY5Nzk2OTk5fQ.bGLfJn_mwoHMfNjlw8_aplRhAfZSXHQBjttpvEkNNd8\")",
+      "Bash(__NEW_LINE_62d41ec04d466fb1__ echo \"========================================\")",
+      "Bash(__NEW_LINE_9caafcb08655765a__ echo \"========================================\")",
+      "Bash(__NEW_LINE_b49cb8672ba29708__ echo \"========================================\")",
+      "Bash(__NEW_LINE_0b1170fdb0b765a2__ echo \"========================================\")",
+      "Bash(__NEW_LINE_43da986bcb24d2d6__ echo \"=== TEST 1: 2026-01-30 ===\")",
+      "Bash(__NEW_LINE_5ab6613d1d0800ff__ echo \"2026-01-29:\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNlODAwNzE4LWZhMDQtMTFmMC04OGQ3LTAwNTA1NjRmNmFhOSIsImVtYWlsIjoicmhAYW5zdGF0LmNpIiwibm9tIjoiVFJBT1JFIiwicHJlbm9tIjoiQW1pbmF0YSIsInJvbGUiOiJyaCIsImRpcmVjdGlvbl9pZCI6ImQ2ZGJiMGFkLTRmZGItNDVhYi04YTU4LTg5ZDY3ODRkZjY0MyIsInNpdGVfaWQiOjEwLCJpYXQiOjE3Njk3OTczNjgsImV4cCI6MTc2OTgwMDk2OH0.tG3GF4_WahZ5OYsoBfNlyM3a7A24ChUdegGnvAGMmM0\")",
+      "Bash(python -m json.tool:*)",
+      "Bash(python -c:*)",
+      "Bash(python3:*)",
+      "Bash(powershell -Command \"$response = Invoke-RestMethod -Uri ''https://api-pointage.stats.ci/api/auth/login'' -Method POST -ContentType ''application/json'' -Body ''{\"\"email\"\":\"\"rh@anstat.ci\"\",\"\"password\"\":\"\"Password123\"\"}''; $response.data.access_token\")",
+      "Bash(powershell -Command \"$resp = Invoke-RestMethod -Uri ''https://api-pointage.stats.ci/api/auth/login'' -Method POST -ContentType ''application/json'' -Body ''{\"\"email\"\":\"\"rh@anstat.ci\"\",\"\"password\"\":\"\"Password123\"\"}''; Write-Output $resp.data.access_token\")",
+      "Bash(node -e \"fetch\\(''https://api-pointage.stats.ci/api/auth/login'',{method:''POST'',headers:{''Content-Type'':''application/json''},body:JSON.stringify\\({email:''rh@anstat.ci'',password:''Password123''}\\)}\\).then\\(r=>r.json\\(\\)\\).then\\(d=>console.log\\(d.data?.access_token||d.access_token\\)\\).catch\\(e=>console.error\\(e\\)\\)\")",
+      "Bash(node -e \"fetch\\(''https://api-pointage.stats.ci/api/auth/login'',{method:''POST'',headers:{''Content-Type'':''application/json''},body:JSON.stringify\\({email:''rh@anstat.ci'',password:''Password123''}\\)}\\).then\\(r=>r.json\\(\\)\\).then\\(d=>console.log\\(JSON.stringify\\(d,null,2\\)\\)\\).catch\\(e=>console.error\\(e\\)\\)\")",
+      "Bash(node -e \"const token=''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNlODAwNzE4LWZhMDQtMTFmMC04OGQ3LTAwNTA1NjRmNmFhOSIsImVtYWlsIjoicmhAYW5zdGF0LmNpIiwibm9tIjoiVFJBT1JFIiwicHJlbm9tIjoiQW1pbmF0YSIsInJvbGUiOiJyaCIsImRpcmVjdGlvbl9pZCI6ImQ2ZGJiMGFkLTRmZGItNDVhYi04YTU4LTg5ZDY3ODRkZjY0MyIsInNpdGVfaWQiOjEwLCJpYXQiOjE3Njk4MDU4ODUsImV4cCI6MTc2OTgwOTQ4NX0.rEQIOH1WMCRZMrKTOB1f2ylGvQi4-boWGaRu6mvxVsQ''; fetch\\(''https://api-pointage.stats.ci/api/rh/agent/4709V210/fiche'',{headers:{''Authorization'':''Bearer ''+token}}\\).then\\(r=>{console.log\\(''Status:'',r.status\\);console.log\\(''Content-Type:'',r.headers.get\\(''content-type''\\)\\);console.log\\(''Content-Disposition:'',r.headers.get\\(''content-disposition''\\)\\);console.log\\(''Content-Length:'',r.headers.get\\(''content-length''\\)\\);return r.arrayBuffer\\(\\)}\\).then\\(buf=>{const arr=new Uint8Array\\(buf\\);console.log\\(''Size:'',arr.length,''bytes''\\);console.log\\(''First 20 bytes:'',Array.from\\(arr.slice\\(0,20\\)\\).map\\(b=>String.fromCharCode\\(b\\)\\).join\\(''''\\)\\);console.log\\(''First 20 hex:'',Array.from\\(arr.slice\\(0,20\\)\\).map\\(b=>b.toString\\(16\\).padStart\\(2,''0''\\)\\).join\\('' ''\\)\\)}\\).catch\\(e=>console.error\\(e\\)\\)\")",
+      "Bash(node -e \"const token=''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNlODAwNzE4LWZhMDQtMTFmMC04OGQ3LTAwNTA1NjRmNmFhOSIsImVtYWlsIjoicmhAYW5zdGF0LmNpIiwibm9tIjoiVFJBT1JFIiwicHJlbm9tIjoiQW1pbmF0YSIsInJvbGUiOiJyaCIsImRpcmVjdGlvbl9pZCI6ImQ2ZGJiMGFkLTRmZGItNDVhYi04YTU4LTg5ZDY3ODRkZjY0MyIsInNpdGVfaWQiOjEwLCJpYXQiOjE3Njk4MDU4ODUsImV4cCI6MTc2OTgwOTQ4NX0.rEQIOH1WMCRZMrKTOB1f2ylGvQi4-boWGaRu6mvxVsQ''; const fs=require\\(''fs''\\); fetch\\(''https://api-pointage.stats.ci/api/rh/agent/4709V210/fiche'',{headers:{''Authorization'':''Bearer ''+token}}\\).then\\(r=>r.arrayBuffer\\(\\)\\).then\\(buf=>{fs.writeFileSync\\(''C:/Users/Dell/Desktop/test-fiche.pdf'',Buffer.from\\(buf\\)\\);console.log\\(''PDF saved, size:'',buf.byteLength,''bytes''\\)}\\).catch\\(e=>console.error\\(e\\)\\)\")",
+      "Bash(node:*)",
+      "Bash(npx vite build:*)",
+      "Bash(scp:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
