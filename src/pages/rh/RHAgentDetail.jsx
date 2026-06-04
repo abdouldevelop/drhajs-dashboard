@@ -373,7 +373,7 @@ export default function RHAgentDetail() {
                         <p className="text-xs text-gray-500 mt-1">Retards</p>
                       </div>
                     </div>
-                    {(resume.heures_justifiees > 0 || resume.nb_jours_exceptionnels > 0 || resume.nb_justificatifs > 0) && (
+                    {(resume.heures_justifiees > 0 || resume.nb_jours_exceptionnels > 0) && (
                       <div className="mt-3 grid grid-cols-2 md:grid-cols-3 gap-3">
                         {parseFloat(resume.heures_justifiees) > 0 && (
                           <div className="flex justify-between bg-gray-50 rounded-lg px-3 py-2 text-sm">
@@ -385,12 +385,6 @@ export default function RHAgentDetail() {
                           <div className="flex justify-between bg-gray-50 rounded-lg px-3 py-2 text-sm">
                             <span className="text-yellow-600">Jrs except.</span>
                             <span className="font-medium text-yellow-700">{resume.nb_jours_exceptionnels} ({resume.heures_exceptionnelles ?? 0}h)</span>
-                          </div>
-                        )}
-                        {(resume.nb_justificatifs > 0) && (
-                          <div className="flex justify-between bg-gray-50 rounded-lg px-3 py-2 text-sm">
-                            <span className="text-teal-600">Justificatifs</span>
-                            <span className="font-medium text-teal-700">{resume.nb_justificatifs}</span>
                           </div>
                         )}
                       </div>

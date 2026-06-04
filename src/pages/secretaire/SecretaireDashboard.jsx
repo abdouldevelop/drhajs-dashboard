@@ -16,7 +16,6 @@ export default function SecretaireDashboard() {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [stats, setStats] = useState(null);
   const [recentAgents, setRecentAgents] = useState([]);
-  const [justificatifsCount, setJustificatifsCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -30,22 +29,13 @@ export default function SecretaireDashboard() {
       setLoading(true);
       setError(null);
 
-      const [statsRes, agentsRes, justificatifsRes] = await Promise.all([
+      const [statsRes, agentsRes] = await Promise.all([
         secretaireApi.getStats({ date: selectedDate }),
-        secretaireApi.getAgents(selectedDate),
-        secretaireApi.getJustificatifs().catch(() => null)
+        secretaireApi.getAgents(selectedDate)
       ]);
 
       setStats(statsRes.data?.stats || statsRes.data);
       setRecentAgents(agentsRes.data?.slice(0, 10) || []);
-
-      // Compter les justificatifs en attente
-      if (justificatifsRes) {
-        const justList = Array.isArray(justificatifsRes) ? justificatifsRes :
-                        Array.isArray(justificatifsRes.data) ? justificatifsRes.data : [];
-        const enAttente = justList.filter(j => j.statut === 'en_attente' || j.status === 'en_attente');
-        setJustificatifsCount(enAttente.length);
-      }
     } catch (err) {
       setError('Erreur lors du chargement des statistiques');
       console.error(err);
@@ -68,14 +58,6 @@ export default function SecretaireDashboard() {
       count: stats?.retards || 0,
       path: ROUTES.SECRETAIRE_RETARDS,
       color: '#f39323'
-    },
-    {
-      title: 'Justificatifs',
-      icon: '📄',
-      count: justificatifsCount,
-      path: ROUTES.SECRETAIRE_JUSTIFICATIFS,
-      color: '#2196F3',
-      highlight: justificatifsCount > 0
     },
     {
       title: 'Missions',

@@ -16,7 +16,6 @@ export default function DirecteurDashboard() {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [stats, setStats] = useState(null);
   const [recentAgents, setRecentAgents] = useState([]);
-  const [justificatifsCount, setJustificatifsCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -30,22 +29,13 @@ export default function DirecteurDashboard() {
       setLoading(true);
       setError(null);
 
-      const [statsRes, agentsRes, justificatifsRes] = await Promise.all([
+      const [statsRes, agentsRes] = await Promise.all([
         directeurApi.getStats({ date: selectedDate }),
-        directeurApi.getAgents(selectedDate),
-        directeurApi.getJustificatifs().catch(() => null)
+        directeurApi.getAgents(selectedDate)
       ]);
 
       setStats(statsRes.data?.stats || statsRes.data);
       setRecentAgents(agentsRes.data?.slice(0, 10) || []);
-
-      // Compter les justificatifs en attente
-      if (justificatifsRes) {
-        const justList = Array.isArray(justificatifsRes) ? justificatifsRes :
-                        Array.isArray(justificatifsRes.data) ? justificatifsRes.data : [];
-        const enAttente = justList.filter(j => j.statut === 'en_attente' || j.status === 'en_attente');
-        setJustificatifsCount(enAttente.length);
-      }
     } catch (err) {
       setError('Erreur lors du chargement des statistiques');
       console.error(err);
@@ -68,14 +58,6 @@ export default function DirecteurDashboard() {
       count: stats?.retards || 0,
       path: ROUTES.DIRECTEUR_RETARDS,
       color: '#f39323'
-    },
-    {
-      title: 'Justificatifs',
-      icon: '📄',
-      count: justificatifsCount,
-      path: ROUTES.DIRECTEUR_JUSTIFICATIFS,
-      color: '#2196F3',
-      highlight: justificatifsCount > 0
     },
     {
       title: 'Missions',

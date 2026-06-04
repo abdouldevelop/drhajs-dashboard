@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
 import Layout from '../../components/Layout';
-import { parametrageApi, adminApi } from '../../services/api';
+import { parametrageApi } from '../../services/api';
 
 export default function ParametragePage() {
   const [activeTab, setActiveTab] = useState('horaires');
   const [parametres, setParametres] = useState([]);
   const [categoriesRetard, setCategoriesRetard] = useState([]);
-  const [motifs, setMotifs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -26,20 +25,17 @@ export default function ParametragePage() {
     try {
       setLoading(true);
       setError(null);
-      const [paramsRes, catsRes, motifsRes] = await Promise.all([
+      const [paramsRes, catsRes] = await Promise.all([
         parametrageApi.getParametres().catch(() => null),
-        parametrageApi.getCategoriesRetard().catch(() => null),
-        adminApi.getMotifs().catch(() => null)
+        parametrageApi.getCategoriesRetard().catch(() => null)
       ]);
       setParametres(extractData(paramsRes));
       setCategoriesRetard(extractData(catsRes));
-      setMotifs(extractData(motifsRes));
     } catch (err) {
       setError('Erreur lors du chargement des paramètres');
       console.error(err);
       setParametres([]);
       setCategoriesRetard([]);
-      setMotifs([]);
     } finally {
       setLoading(false);
     }
@@ -57,8 +53,7 @@ export default function ParametragePage() {
   const tabs = [
     { id: 'horaires', label: 'Horaires de référence' },
     { id: 'alertes', label: 'Alertes' },
-    { id: 'retards', label: 'Catégories de retard' },
-    { id: 'motifs', label: 'Types de justification' }
+    { id: 'retards', label: 'Catégories de retard' }
   ];
 
   // Paramètres par défaut si l'API ne retourne pas de données
@@ -266,40 +261,6 @@ export default function ParametragePage() {
                   </tbody>
                 </table>
               </div>
-            </div>
-          )}
-
-          {activeTab === 'motifs' && (
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h2 className="text-lg font-semibold" style={{ color: '#49655a' }}>
-                  Types de justification
-                </h2>
-              </div>
-              <div className="space-y-2">
-                {motifs.length > 0 ? (
-                  motifs.map((motif) => (
-                    <div
-                      key={motif.id}
-                      className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
-                    >
-                      <span className="font-medium">{motif.libelle || motif.nom}</span>
-                      <span className={`px-2 py-1 rounded text-xs ${
-                        motif.actif !== false ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
-                      }`}>
-                        {motif.actif !== false ? 'Actif' : 'Inactif'}
-                      </span>
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-gray-500 text-center py-4">
-                    Aucun type de justification configuré
-                  </p>
-                )}
-              </div>
-              <p className="text-sm text-gray-500">
-                Pour gérer les motifs de justification, utilisez la page "Motifs" dans le menu.
-              </p>
             </div>
           )}
         </div>

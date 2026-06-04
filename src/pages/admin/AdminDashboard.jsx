@@ -14,7 +14,7 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState({
     users: 0,
     directions: 0,
-    motifs: 0,
+    sites: 0,
     tabletsAlert: 0
   });
   const [loading, setLoading] = useState(true);
@@ -31,17 +31,17 @@ export default function AdminDashboard() {
       setError(null);
 
       // Charger les statistiques en parallèle
-      const [usersRes, directionsRes, motifsRes, tabletsRes] = await Promise.all([
+      const [usersRes, directionsRes, sitesRes, tabletsRes] = await Promise.all([
         adminApi.getUsers().catch(() => ({ data: [] })),
         adminApi.getDirections().catch(() => ({ data: [] })),
-        adminApi.getMotifs().catch(() => ({ data: [] })),
+        adminApi.getSites().catch(() => ({ data: [] })),
         adminApi.getTablettesAlertes().catch(() => ({ data: [] }))
       ]);
 
       setStats({
         users: usersRes.count || usersRes.data?.length || 0,
         directions: directionsRes.count || directionsRes.data?.length || 0,
-        motifs: motifsRes.count || motifsRes.data?.length || 0,
+        sites: sitesRes.count || sitesRes.data?.length || 0,
         tabletsAlert: tabletsRes.count || tabletsRes.data?.length || 0
       });
     } catch (err) {
@@ -68,10 +68,10 @@ export default function AdminDashboard() {
       color: '#2196F3'
     },
     {
-      title: 'Motifs',
-      description: 'Gérer les motifs de justification',
-      icon: '📋',
-      path: ROUTES.ADMIN_MOTIFS,
+      title: 'Sites',
+      description: 'Gérer les sites',
+      icon: '📍',
+      path: ROUTES.ADMIN_SITES,
       color: '#9C27B0'
     },
     {
@@ -111,9 +111,9 @@ export default function AdminDashboard() {
             color="#2196F3"
           />
           <StatCard
-            title="Motifs"
-            value={loading ? '...' : stats.motifs}
-            icon="📋"
+            title="Sites"
+            value={loading ? '...' : stats.sites}
+            icon="📍"
             color="#9C27B0"
           />
           <StatCard

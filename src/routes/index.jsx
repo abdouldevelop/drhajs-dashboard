@@ -16,7 +16,6 @@ import AdminDashboard from '../pages/admin/AdminDashboard';
 import UsersPage from '../pages/admin/UsersPage';
 import DirectionsPage from '../pages/admin/DirectionsPage';
 import SitesPage from '../pages/admin/SitesPage';
-import MotifsPage from '../pages/admin/MotifsPage';
 import TabletsPage from '../pages/admin/TabletsPage';
 import RolesPage from '../pages/admin/RolesPage';
 import ParametragePage from '../pages/admin/ParametragePage';
@@ -35,7 +34,6 @@ import RHAgentDetail from '../pages/rh/RHAgentDetail';
 import RHAbsents from '../pages/rh/RHAbsents';
 import RHRetards from '../pages/rh/RHRetards';
 import RHMissions from '../pages/rh/RHMissions';
-import RHJustificatifs from '../pages/rh/RHJustificatifs';
 import RHEnCours from '../pages/rh/RHEnCours';
 import RHPointages from '../pages/rh/RHPointages';
 import RHStats from '../pages/rh/RHStats';
@@ -49,7 +47,6 @@ import DirecteurAgentDetail from '../pages/directeur/DirecteurAgentDetail';
 import DirecteurAbsents from '../pages/directeur/DirecteurAbsents';
 import DirecteurRetards from '../pages/directeur/DirecteurRetards';
 import DirecteurMissions from '../pages/directeur/DirecteurMissions';
-import DirecteurJustificatifs from '../pages/directeur/DirecteurJustificatifs';
 import DirecteurPointages from '../pages/directeur/DirecteurPointages';
 import DirecteurJoursExceptionnels from '../pages/directeur/DirecteurJoursExceptionnels';
 
@@ -60,7 +57,6 @@ import SecretaireAgentDetail from '../pages/secretaire/SecretaireAgentDetail';
 import SecretaireAbsents from '../pages/secretaire/SecretaireAbsents';
 import SecretaireRetards from '../pages/secretaire/SecretaireRetards';
 import SecretaireMissions from '../pages/secretaire/SecretaireMissions';
-import SecretaireJustificatifs from '../pages/secretaire/SecretaireJustificatifs';
 import SecretaireJoursExceptionnels from '../pages/secretaire/SecretaireJoursExceptionnels';
 
 // Vigile
@@ -127,14 +123,6 @@ export default function AppRoutes() {
         element={
           <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
             <SitesPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path={ROUTES.ADMIN_MOTIFS}
-        element={
-          <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
-            <MotifsPage />
           </ProtectedRoute>
         }
       />
@@ -255,14 +243,6 @@ export default function AppRoutes() {
         }
       />
       <Route
-        path={ROUTES.RH_JUSTIFICATIFS}
-        element={
-          <ProtectedRoute allowedRoles={[ROLES.RH, ROLES.ADMIN]}>
-            <RHJustificatifs />
-          </ProtectedRoute>
-        }
-      />
-      <Route
         path="/rh/en-cours"
         element={
           <ProtectedRoute allowedRoles={[ROLES.RH, ROLES.ADMIN]}>
@@ -353,14 +333,6 @@ export default function AppRoutes() {
         }
       />
       <Route
-        path={ROUTES.DIRECTEUR_JUSTIFICATIFS}
-        element={
-          <ProtectedRoute allowedRoles={[ROLES.DIRECTEUR]}>
-            <DirecteurJustificatifs />
-          </ProtectedRoute>
-        }
-      />
-      <Route
         path={ROUTES.DIRECTEUR_POINTAGES}
         element={
           <ProtectedRoute allowedRoles={[ROLES.DIRECTEUR]}>
@@ -423,14 +395,6 @@ export default function AppRoutes() {
         element={
           <ProtectedRoute allowedRoles={[ROLES.SECRETAIRE]}>
             <SecretaireMissions />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path={ROUTES.SECRETAIRE_JUSTIFICATIFS}
-        element={
-          <ProtectedRoute allowedRoles={[ROLES.SECRETAIRE]}>
-            <SecretaireJustificatifs />
           </ProtectedRoute>
         }
       />

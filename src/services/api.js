@@ -206,20 +206,7 @@ export const adminApi = {
   deleteTablette: (id) => fetchApi(`/api/admin/tablettes/${id}`, { method: 'DELETE' }),
 
   // Recherche d'agents
-  searchAgents: (query) => fetchApi(`/api/admin/agents/search?q=${encodeURIComponent(query)}`),
-
-  // Motifs de justification
-  getMotifs: () => fetchApi('/api/admin/motifs-justification'),
-  getMotif: (id) => fetchApi(`/api/admin/motifs-justification/${id}`),
-  createMotif: (data) => fetchApi('/api/admin/motifs-justification', {
-    method: 'POST',
-    body: JSON.stringify(data)
-  }),
-  updateMotif: (id, data) => fetchApi(`/api/admin/motifs-justification/${id}`, {
-    method: 'PUT',
-    body: JSON.stringify(data)
-  }),
-  deleteMotif: (id) => fetchApi(`/api/admin/motifs-justification/${id}`, { method: 'DELETE' })
+  searchAgents: (query) => fetchApi(`/api/admin/agents/search?q=${encodeURIComponent(query)}`)
 };
 
 // ===================================
@@ -495,23 +482,6 @@ export const rhApi = {
   getActivite: (limit = 20) => fetchApi(`/api/rh/activite?limit=${limit}`),
   getEnCours: () => fetchApi('/api/rh/en-cours'),
 
-  // Justificatifs
-  getJustificatifs: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return fetchApi(`/api/rh/justificatifs${query ? `?${query}` : ''}`);
-  },
-  getJustificatif: (id) => fetchApi(`/api/rh/justificatifs/${id}`),
-  createJustificatif: (data) => fetchApi('/api/rh/justificatifs', {
-    method: 'POST',
-    body: data instanceof FormData ? data : JSON.stringify(data)
-  }),
-  validerJustificatif: (id) => fetchApi(`/api/rh/justificatifs/${id}/valider`, {
-    method: 'PUT'
-  }),
-  rejeterJustificatif: (id, motif) => fetchApi(`/api/rh/justificatifs/${id}/rejeter`, {
-    method: 'PUT',
-    body: JSON.stringify({ motif })
-  }),
   // Bilan de présence par période
   getBilanPresence: (dateDebut, dateFin, matricule = null, directionId = null) => {
     let url = `/api/rh/etat-periode?date_debut=${dateDebut}&date_fin=${dateFin}`;
@@ -560,27 +530,11 @@ export const directeurApi = {
     const dateStr = formatDate(date);
     return fetchApi(`/api/directeur/missions?date=${dateStr}`);
   },
-  getJustificatifs: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return fetchApi(`/api/directeur/justificatifs${query ? `?${query}` : ''}`);
-  },
-  createJustificatif: (data) => fetchApi('/api/directeur/justificatifs', {
-    method: 'POST',
-    body: data instanceof FormData ? data : JSON.stringify(data)
-  }),
-  validerJustificatif: (id) => fetchApi(`/api/directeur/justificatifs/${id}/valider`, {
-    method: 'PUT'
-  }),
-  rejeterJustificatif: (id, motif = '') => fetchApi(`/api/directeur/justificatifs/${id}/rejeter`, {
-    method: 'PUT',
-    body: JSON.stringify({ motif })
-  }),
   createMission: (data) => fetchApi('/api/directeur/missions', {
     method: 'POST',
     body: data instanceof FormData ? data : JSON.stringify(data),
     ...(data instanceof FormData ? {} : { headers: { 'Content-Type': 'application/json' } })
   }),
-  getMotifs: () => fetchApi('/api/directeur/motifs'),
   // Détails pointage (entrées/sorties individuelles)
   getPointageDetails: (matricule, date) => {
     const dateStr = formatDate(date);
@@ -620,11 +574,11 @@ export const secretaireApi = {
     const dateStr = date === 'all' ? 'all' : formatDate(date);
     return fetchApi(`/api/secretaire/missions?date=${dateStr}`);
   },
-  getJustificatifs: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return fetchApi(`/api/secretaire/justificatifs${query ? `?${query}` : ''}`);
-  },
-createJustificatif: (data) => fetchApi('/api/secretaire/justificatifs', {    method: 'POST',    body: data instanceof FormData ? data : JSON.stringify(data)  }),  getMotifs: () => fetchApi('/api/secretaire/motifs'),  createMission: (data) => fetchApi('/api/secretaire/missions', {    method: 'POST',    body: data instanceof FormData ? data : JSON.stringify(data),    ...(data instanceof FormData ? {} : { headers: { 'Content-Type': 'application/json' } })  }),
+  createMission: (data) => fetchApi('/api/secretaire/missions', {
+    method: 'POST',
+    body: data instanceof FormData ? data : JSON.stringify(data),
+    ...(data instanceof FormData ? {} : { headers: { 'Content-Type': 'application/json' } })
+  }),
   // Détails pointage (entrées/sorties individuelles)
   getPointageDetails: (matricule, date) => {
     const dateStr = formatDate(date);

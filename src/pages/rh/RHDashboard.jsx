@@ -17,7 +17,6 @@ export default function RHDashboard() {
   const [directionsStats, setDirectionsStats] = useState([]);
   const [sitesStats, setSitesStats] = useState([]);
   const [presents, setPresents] = useState([]);
-  const [justificatifsCount, setJustificatifsCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
@@ -44,12 +43,11 @@ export default function RHDashboard() {
   const loadDashboard = async () => {
     try {
       setError(null);
-      const [statsRes, directionsRes, sitesRes, agentsRes, justificatifsRes] = await Promise.all([
+      const [statsRes, directionsRes, sitesRes, agentsRes] = await Promise.all([
         rhApi.getGlobalStats(selectedDate).catch(() => null),
         rhApi.getStatsByDirection(selectedDate).catch(() => null),
         rhApi.getStatsBySite(selectedDate).catch(() => null),
-        rhApi.getAgents({ date: selectedDate }).catch(() => null),
-        rhApi.getJustificatifs({ statut: 'en_attente' }).catch(() => null)
+        rhApi.getAgents({ date: selectedDate }).catch(() => null)
       ]);
 
       const extractedStats = extractData(statsRes, false);
@@ -98,13 +96,6 @@ export default function RHDashboard() {
 
       const agentsPresentsToday = extractData(agentsRes, true);
       setPresents(agentsPresentsToday);
-
-      if (justificatifsRes?.counts?.en_attente !== undefined) {
-        setJustificatifsCount(justificatifsRes.counts.en_attente);
-      } else {
-        const justificatifsList = extractData(justificatifsRes, true);
-        setJustificatifsCount(justificatifsList.length);
-      }
     } catch (err) {
       setError(`Erreur lors du chargement: ${err.message}`);
     } finally {
@@ -186,7 +177,6 @@ export default function RHDashboard() {
   };
 
   const quickActions = [
-    { title: 'Justificatifs', icon: '📄', count: justificatifsCount, path: ROUTES.RH_JUSTIFICATIFS, color: '#2196F3', highlight: justificatifsCount > 0 },
     { title: 'Missions', icon: '✈️🚗', count: stats?.en_mission || 0, path: ROUTES.RH_MISSIONS, color: '#9C27B0' }
   ];
 
@@ -197,7 +187,7 @@ export default function RHDashboard() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold" style={{ color: '#49655a' }}>Tableau de bord DRHAJS</h1>
-            <p className="text-gray-500 mt-1">Suivi des présences et gestion des justificatifs</p>
+            <p className="text-gray-500 mt-1">Suivi des présences</p>
           </div>
           <input type="date" value={selectedDate} max={new Date().toISOString().split('T')[0]}
             onChange={(e) => setSelectedDate(e.target.value)}

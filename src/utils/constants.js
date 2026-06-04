@@ -30,7 +30,6 @@ export const ROUTES = {
   ADMIN_SOUS_DIRECTIONS: '/admin/sous-directions',
   ADMIN_SERVICES: '/admin/services',
   ADMIN_SITES: '/admin/sites',
-  ADMIN_MOTIFS: '/admin/motifs',
   ADMIN_TABLETS: '/admin/tablettes',
   ADMIN_ROLES: '/admin/roles',
   ADMIN_PARAMETRAGE: '/admin/parametrage',
@@ -49,7 +48,6 @@ export const ROUTES = {
   RH_ABSENTS: '/rh/absents',
   RH_RETARDS: '/rh/retards',
   RH_MISSIONS: '/rh/missions',
-  RH_JUSTIFICATIFS: '/rh/justificatifs',
   RH_POINTAGES: '/rh/pointages',
   RH_STATS: '/rh/statistiques',
   RH_RAPPORTS: '/rh/rapports',
@@ -62,7 +60,6 @@ export const ROUTES = {
   DIRECTEUR_ABSENTS: '/directeur/absents',
   DIRECTEUR_RETARDS: '/directeur/retards',
   DIRECTEUR_MISSIONS: '/directeur/missions',
-  DIRECTEUR_JUSTIFICATIFS: '/directeur/justificatifs',
   DIRECTEUR_POINTAGES: '/directeur/pointages',
   DIRECTEUR_STATS: '/directeur/statistiques',
   DIRECTEUR_RAPPORTS: '/directeur/rapports',
@@ -75,7 +72,6 @@ export const ROUTES = {
   SECRETAIRE_ABSENTS: '/secretaire/absents',
   SECRETAIRE_RETARDS: '/secretaire/retards',
   SECRETAIRE_MISSIONS: '/secretaire/missions',
-  SECRETAIRE_JUSTIFICATIFS: '/secretaire/justificatifs',
   SECRETAIRE_JOURS_EXCEPTIONNELS: '/secretaire/jours-exceptionnels',
 
   // Vigile
@@ -95,18 +91,12 @@ export const PERMISSIONS = {
   VIEW_AGENT_DETAIL: [ROLES.RH, ROLES.DIRECTEUR, ROLES.ADMIN],
   PRINT_AGENT_PDF: [ROLES.RH, ROLES.DIRECTEUR, ROLES.ADMIN],
 
-  // Justificatifs
-  SUBMIT_JUSTIFICATIFS: [ROLES.DIRECTEUR, ROLES.SECRETAIRE, ROLES.RH],
-  VALIDATE_JUSTIFICATIFS: [ROLES.RH],
-  VIEW_JUSTIFICATIFS: [ROLES.RH, ROLES.DIRECTEUR, ROLES.SECRETAIRE],
-
   // Administration
   MANAGE_USERS: [ROLES.ADMIN],
   MANAGE_DIRECTIONS: [ROLES.ADMIN],
   MANAGE_SOUS_DIRECTIONS: [ROLES.ADMIN],
   MANAGE_SERVICES: [ROLES.ADMIN],
   MANAGE_SITES: [ROLES.ADMIN],
-  MANAGE_MOTIFS: [ROLES.ADMIN],
   MANAGE_TABLETS: [ROLES.ADMIN],
   MANAGE_ROLES: [ROLES.ADMIN],
   MANAGE_PARAMETRES: [ROLES.ADMIN],
@@ -147,8 +137,7 @@ export const MENU_CONFIG = {
     { id: 'absents', path: ROUTES.RH_ABSENTS, label: 'Absences', icon: 'UserX' },
     { id: 'retards', path: ROUTES.RH_RETARDS, label: 'Retards', icon: 'AlarmClock' },
     { id: 'pointages', path: ROUTES.RH_POINTAGES, label: 'Pointages', icon: 'Clock' },
-    { id: 'missions', path: ROUTES.RH_MISSIONS, label: 'Missions', icon: 'Briefcase' },
-    { id: 'justificatifs', path: ROUTES.RH_JUSTIFICATIFS, label: 'Justificatifs', icon: 'FileCheck' }
+    { id: 'missions', path: ROUTES.RH_MISSIONS, label: 'Missions', icon: 'Briefcase' }
   ],
   [ROLES.DIRECTEUR]: [
     { id: 'dashboard', path: ROUTES.DIRECTEUR_DASHBOARD, label: 'Ma direction', icon: 'LayoutDashboard' },
@@ -157,7 +146,6 @@ export const MENU_CONFIG = {
     { id: 'retards', path: ROUTES.DIRECTEUR_RETARDS, label: 'Retards', icon: 'AlarmClock' },
     { id: 'pointages', path: ROUTES.DIRECTEUR_POINTAGES, label: 'Pointages', icon: 'Clock' },
     { id: 'missions', path: ROUTES.DIRECTEUR_MISSIONS, label: 'Missions', icon: 'Briefcase' },
-    { id: 'justificatifs', path: ROUTES.DIRECTEUR_JUSTIFICATIFS, label: 'Justificatifs', icon: 'FileText' },
     { id: 'jours-exceptionnels', path: ROUTES.DIRECTEUR_JOURS_EXCEPTIONNELS, label: 'Jours exceptionnels', icon: 'CalendarPlus' }
   ],
   [ROLES.SECRETAIRE]: [
@@ -166,45 +154,11 @@ export const MENU_CONFIG = {
     { id: 'absents', path: ROUTES.SECRETAIRE_ABSENTS, label: 'Absents', icon: 'UserX' },
     { id: 'retards', path: ROUTES.SECRETAIRE_RETARDS, label: 'Retards', icon: 'AlarmClock' },
     { id: 'missions', path: ROUTES.SECRETAIRE_MISSIONS, label: 'Missions', icon: 'Briefcase' },
-    { id: 'justificatifs', path: ROUTES.SECRETAIRE_JUSTIFICATIFS, label: 'Justificatifs', icon: 'FileCheck' },
     { id: 'jours-exceptionnels', path: ROUTES.SECRETAIRE_JOURS_EXCEPTIONNELS, label: 'Jours exceptionnels', icon: 'CalendarPlus' }
   ],
   [ROLES.VIGILE]: [
     { id: 'dashboard', path: ROUTES.VIGILE_DASHBOARD, label: 'Pointages du site', icon: 'Eye' }
   ]
-};
-
-// Statuts des justificatifs (double validation : Directeur puis RH/DRHAJS)
-export const JUSTIFICATIF_STATUS = {
-  EN_ATTENTE: 'en_attente',
-  VALIDE_DIRECTEUR: 'valide_directeur',
-  VALIDE: 'valide',
-  REJETE_DIRECTEUR: 'rejete_directeur',
-  REJETE_RH: 'rejete_rh'
-};
-
-export const JUSTIFICATIF_STATUS_LABELS = {
-  'en_attente': 'En attente',
-  'valide_directeur': 'Validé Directeur',
-  'valide': 'Validé DRHAJS',
-  'rejete_directeur': 'Rejeté Directeur',
-  'rejete_rh': 'Rejeté DRHAJS'
-};
-
-export const JUSTIFICATIF_STATUS_BADGES = {
-  'en_attente': 'bg-yellow-100 text-yellow-800',
-  'valide_directeur': 'bg-blue-100 text-blue-800',
-  'valide': 'bg-green-100 text-green-800',
-  'rejete_directeur': 'bg-red-100 text-red-800',
-  'rejete_rh': 'bg-orange-100 text-orange-800'
-};
-
-export const JUSTIFICATIF_STATUS_COLORS = {
-  'en_attente': 'warning',
-  'valide_directeur': 'info',
-  'valide': 'success',
-  'rejete_directeur': 'danger',
-  'rejete_rh': 'danger'
 };
 
 // Périodes pour les statistiques

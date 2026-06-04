@@ -329,12 +329,6 @@ export default function DirecteurAgentDetail() {
                           <span className="font-medium text-yellow-700">{resume.nb_jours_exceptionnels} ({resume.heures_exceptionnelles ?? 0}h)</span>
                         </div>
                       )}
-                      {resume.nb_justificatifs > 0 && (
-                        <div className="flex justify-between bg-gray-50 rounded-lg px-3 py-2 text-sm">
-                          <span className="text-teal-600">Justificatifs</span>
-                          <span className="font-medium text-teal-700">{resume.nb_justificatifs}</span>
-                        </div>
-                      )}
                     </div>
                   </>
                 ) : (
